@@ -1,0 +1,9 @@
+config {
+    type: "operations",
+    hasOutput: true
+}
+
+LOAD DATA INTO
+  ${self()}
+FROM FILES( format = "JSON",
+    uris = ["gs://${ dataform.projectConfig.defaultDatabase }-gcpbook-ch05/data/events/20181001/*.json.gz"] )

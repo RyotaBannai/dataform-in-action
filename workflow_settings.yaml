@@ -1,0 +1,7 @@
+dataformCoreVersion: "3.0.0"
+defaultProject: singular-rope-268807
+defaultDataset: gcpbook_ch5_table
+defaultLocation: US
+defaultAssertionDataset: dataform_assertions
+vars:
+    dt: '2018-10-01'
