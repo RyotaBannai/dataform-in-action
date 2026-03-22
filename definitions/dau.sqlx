@@ -1,0 +1,18 @@
+config {
+    type: 'table'
+}
+
+SELECT
+  '${dataform.projectConfig.vars.dt}' AS dt,
+  COUNTIF(u.is_paid_user) AS paid_users,
+  COUNTIF(NOT u.is_paid_user) AS free_to_play_users
+FROM (
+  SELECT
+    DISTINCT user_pseudo_id
+  FROM
+    ${ref("work_events")}
+) e
+INNER JOIN
+  `singular-rope-268807.gcpbook_ch5_table.users` u
+ON
+  e.user_pseudo_id = u.user_pseudo_id
